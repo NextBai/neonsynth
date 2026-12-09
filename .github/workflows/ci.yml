@@ -22,5 +22,6 @@ jobs:
           node-version: "22"
 
       # 不需要 npm install：測試只用 node:test 與 node:fs。
+      # 明確指定檔案：Node 22 的 `node --test <dir>` 會把目錄當模組解析而失敗。
       - name: Spec conformance
-        run: node --test tests
+        run: node --test tests/spec-conformance.test.mjs
