@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spec:
+    name: 單檔規格檢查
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # 不需要 npm install：測試只用 node:test 與 node:fs。
+      # 明確指定檔案：Node 22 的 `node --test <dir>` 會把目錄當模組解析而失敗。
+      - name: Spec conformance
+        run: node --test tests/spec-conformance.test.mjs
